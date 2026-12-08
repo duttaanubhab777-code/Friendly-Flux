@@ -1,9 +1,15 @@
 // Friendly Flux PWA: service worker + "Install App" button
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
-        navigator.serviceWorker.register('sw.js').catch(function (err) {
-            console.warn('Service worker registration failed:', err);
-        });
+        // updateViaCache:'none' => sw.js is always re-checked, so new icons/files reach installed apps fast
+        navigator.serviceWorker
+            .register('sw.js', { updateViaCache: 'none' })
+            .then(function (reg) {
+                reg.update();
+            })
+            .catch(function (err) {
+                console.warn('Service worker registration failed:', err);
+            });
     });
 }
 

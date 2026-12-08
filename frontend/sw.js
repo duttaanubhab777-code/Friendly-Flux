@@ -1,5 +1,5 @@
 /* Friendly Flux - Service Worker */
-const VERSION = 'v3';
+const VERSION = 'v4';
 const SHELL_CACHE = 'flux-shell-' + VERSION;
 const RUNTIME_CACHE = 'flux-runtime-' + VERSION;
 
